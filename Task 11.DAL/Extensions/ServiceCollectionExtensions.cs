@@ -17,6 +17,7 @@ namespace Task_11.DAL.Extensions
 
             services.AddScoped<IFinancialOperationRepository, FinancialOperationRepository>();
             services.AddScoped<ITransactionsTypeRepository, TransactionsTypeRepository>();
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             return services;
         }

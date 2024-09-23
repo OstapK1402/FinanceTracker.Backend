@@ -8,9 +8,8 @@ namespace Task_11.BLL.Interfaces.IRepository
         Task<IEnumerable<FinancialOperation>> GetAllByDateAsync(DateTime date, CancellationToken token);
         Task<IEnumerable<FinancialOperation>> GetAllByPeriodAsync(DateTime startDate, DateTime endDate, CancellationToken token);
         Task<FinancialOperation?> GetByIdAsync(int id, CancellationToken token);
-        Task<bool> CreateAsync(FinancialOperation model, CancellationToken token);
-        Task<bool> UpdateAsync(FinancialOperation model, CancellationToken token);
-        Task<bool> DeleteAsync(FinancialOperation model, CancellationToken token);
-        Task<bool> SaveChangeAsync(CancellationToken token);
+        Task CreateAsync(FinancialOperation model, CancellationToken token);
+        Task UpdateAsync(FinancialOperation model, CancellationToken token);
+        Task DeleteAsync(FinancialOperation model, CancellationToken token);
     }
 }

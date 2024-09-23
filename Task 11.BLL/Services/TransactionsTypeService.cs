@@ -8,12 +8,12 @@ namespace Task_11.BLL.Services
 {
     public class TransactionsTypeService : ITransactionsTypeService
     {
-        private readonly ITransactionsTypeRepository _typeRepository;
+        private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public TransactionsTypeService(ITransactionsTypeRepository typeRepository, IMapper mapper) 
+        public TransactionsTypeService(IUnitOfWork unitOfWork, IMapper mapper) 
         {
-            _typeRepository = typeRepository;
+            _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
 
@@ -23,36 +23,40 @@ namespace Task_11.BLL.Services
 
             var transactionType = _mapper.Map<TransactionsType>(modelDTO);
 
-            return await _typeRepository.CreateAsync(transactionType, token);
+            await _unitOfWork.TransactionsType.CreateAsync(transactionType, token);
+
+            return await _unitOfWork.SaveAsync() > 0;
         }
 
         public async Task<bool> Delete(int id, CancellationToken token)
         {
-            var transactionType = await _typeRepository.GetByIdAsync(id, token);
+            var transactionType = await _unitOfWork.TransactionsType.GetByIdAsync(id, token);
 
             if (transactionType == null)
             {
                 throw new KeyNotFoundException("TransactionsType not found!");
             }
 
-            return await _typeRepository.Delete(transactionType, token);
+            await _unitOfWork.TransactionsType.DeleteAsync(transactionType, token);
+
+            return await _unitOfWork.SaveAsync() > 0;
         }
 
         public async Task<IEnumerable<TransactionsTypeDTO>> GetAll(CancellationToken token)
         {
-            return _mapper.Map<IEnumerable<TransactionsTypeDTO>>(await _typeRepository.GetAllAsync(token));
+            return _mapper.Map<IEnumerable<TransactionsTypeDTO>>(await _unitOfWork.TransactionsType.GetAllAsync(token));
         }
 
         public async Task<IEnumerable<TransactionsTypeDTO>> GetAllByIncome(bool isIncome, CancellationToken token)
         {
-            var types = _mapper.Map<IEnumerable<TransactionsTypeDTO>>(await _typeRepository.GetAllAsync(token));
+            var types = _mapper.Map<IEnumerable<TransactionsTypeDTO>>(await _unitOfWork.TransactionsType.GetAllAsync(token));
 
             return types.Where(x => x.IsIncome == isIncome).ToList();
         }
 
         public async Task<TransactionsTypeDTO> GetById(int id, CancellationToken token)
         {
-            var transactionType = await _typeRepository.GetByIdAsync(id, token);
+            var transactionType = await _unitOfWork.TransactionsType.GetByIdAsync(id, token);
 
             if (transactionType == null)
             {
@@ -64,7 +68,7 @@ namespace Task_11.BLL.Services
 
         public async Task<TransactionsTypeDTO> GetByName(string name, CancellationToken token)
         {
-            var transactionType = await _typeRepository.GetByNameAsync(name, token);
+            var transactionType = await _unitOfWork.TransactionsType.GetByNameAsync(name, token);
 
             if (transactionType == null)
             {
@@ -76,21 +80,21 @@ namespace Task_11.BLL.Services
 
         public async Task<bool> TransactionsTypeExist(int id, CancellationToken token)
         {
-            var transactionsType = await _typeRepository.GetByIdAsync(id, token);
+            var transactionsType = await _unitOfWork.TransactionsType.GetByIdAsync(id, token);
 
             return transactionsType != null;
         }
 
         public async Task<bool> TransactionsTypeNameCheck(string typeName, CancellationToken token)
         {
-            var allTransactionsType = await _typeRepository.GetAllAsync(token);
+            var allTransactionsType = await _unitOfWork.TransactionsType.GetAllAsync(token);
 
             return allTransactionsType.Where(x => x.Name.ToUpper() == typeName.ToUpper()).Any();
         }
 
         public async Task<bool> Update(TransactionsTypeDTO modelDTO, CancellationToken token)
         {
-            var transactionType = await _typeRepository.GetByIdAsync(modelDTO.TypeId, token);
+            var transactionType = await _unitOfWork.TransactionsType.GetByIdAsync(modelDTO.TypeId, token);
 
             if (transactionType == null)
             { 
@@ -99,7 +103,9 @@ namespace Task_11.BLL.Services
 
             transactionType = _mapper.Map<TransactionsType>(modelDTO);
 
-            return await _typeRepository.Update(transactionType, token);
+            await _unitOfWork.TransactionsType.Update(transactionType, token);
+
+            return await _unitOfWork.SaveAsync() > 0;
         }
     }
 }

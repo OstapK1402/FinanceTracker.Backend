@@ -15,23 +15,22 @@ namespace Task_11.DAL.Repository
             dbSet = _dbContext.Set<FinancialOperation>();
         }
 
-        public async Task<bool> CreateAsync(FinancialOperation model, CancellationToken token)
+        public async Task CreateAsync(FinancialOperation model, CancellationToken token)
         {
             await dbSet.AddAsync(model, token);
-
-            return await SaveChangeAsync(token);
         }
 
-        public async Task<bool> DeleteAsync(FinancialOperation model, CancellationToken token)
+        public Task DeleteAsync(FinancialOperation model, CancellationToken token)
         {
             dbSet.Remove(model);
 
-            return await SaveChangeAsync(token);
+            return Task.CompletedTask;
         }
 
         public async Task<IEnumerable<FinancialOperation>> GetAllAsync(CancellationToken token)
         {
            return await dbSet.AsNoTracking()
+                .Include(x => x.TransactionsType)
                 .ToListAsync(token);
         }
 
@@ -57,17 +56,11 @@ namespace Task_11.DAL.Repository
                 .FirstOrDefaultAsync(x => x.Id == id, token);
         }
 
-        public async Task<bool> SaveChangeAsync(CancellationToken token)
-        {
-            var saved = await _dbContext.SaveChangesAsync(token);
-            return saved > 0 ? true : false;
-        }
-
-        public async Task<bool> UpdateAsync(FinancialOperation model, CancellationToken token)
+        public Task UpdateAsync(FinancialOperation model, CancellationToken token)
         {
             dbSet.Update(model);
 
-            return await SaveChangeAsync(token);
+            return Task.CompletedTask;
         }
     }
 }

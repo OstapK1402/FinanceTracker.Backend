@@ -15,17 +15,15 @@ namespace Task_11.DAL.Repository
             dbSet = _dbContext.Set<TransactionsType>();
         }
 
-        public async Task<bool> CreateAsync(TransactionsType model, CancellationToken token)
+        public async Task CreateAsync(TransactionsType model, CancellationToken token)
         {
             await dbSet.AddAsync(model, token);
-            return await SaveChangeAsync(token);
         }
 
-        public async Task<bool> Delete(TransactionsType model, CancellationToken token)
+        public Task DeleteAsync(TransactionsType model, CancellationToken token)
         {
             dbSet.Remove(model);
-
-            return await SaveChangeAsync(token);
+            return Task.CompletedTask;
         }
 
         public async Task<IEnumerable<TransactionsType>> GetAllAsync(CancellationToken token)
@@ -46,17 +44,11 @@ namespace Task_11.DAL.Repository
                 .FirstOrDefaultAsync(x => x.Name == name, token);
         }
 
-        public async Task<bool> SaveChangeAsync(CancellationToken token)
-        {
-            var saved = await _dbContext.SaveChangesAsync(token);
-            return saved > 0 ? true : false;
-        }
-
-        public async Task<bool> Update(TransactionsType model, CancellationToken token)
+        public Task Update(TransactionsType model, CancellationToken token)
         {
             dbSet.Update(model);
 
-            return await SaveChangeAsync(token);
+            return Task.CompletedTask;
         }
     }
 }
