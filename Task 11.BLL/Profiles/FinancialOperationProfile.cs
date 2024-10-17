@@ -10,7 +10,8 @@ namespace Task_11.BLL.Profiles
         {
             CreateMap<FinancialOperation, FinancialOperationDTO>()
                     .ForMember(x => x.OperationId, x => x.MapFrom(y => y.Id))
-                    .ReverseMap();
+                    .ReverseMap()
+                    .ForMember(x => x.TransactionsType, x => x.Ignore());
         }
     }
 }

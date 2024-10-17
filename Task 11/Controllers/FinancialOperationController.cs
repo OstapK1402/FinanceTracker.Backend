@@ -71,8 +71,10 @@ namespace Task_11.Controllers
         }
 
         [HttpPost]
-        [ProducesResponseType (204)]
+        [ProducesResponseType (200)]
         [ProducesResponseType (400)]
+        [ProducesResponseType (422)]
+        [ProducesResponseType(500)]
         public async Task<IActionResult> CreateFinancialOperation([FromBody] FinancialOperationDTO operationDTO, CancellationToken token)
         {
             if (operationDTO == null )
@@ -102,8 +104,10 @@ namespace Task_11.Controllers
 
         [HttpPut("{operationId}")]
         [ProducesResponseType(400)]
-        [ProducesResponseType(204)]
+        [ProducesResponseType(200)]
         [ProducesResponseType(404)]
+        [ProducesResponseType(422)]
+        [ProducesResponseType(500)]
         public async Task<IActionResult> UpdateFinancialOperation(int operationId, [FromBody] FinancialOperationDTO updatedOperation, CancellationToken token)
         {
             if (updatedOperation == null)
@@ -145,6 +149,7 @@ namespace Task_11.Controllers
         [ProducesResponseType(400)]
         [ProducesResponseType(204)]
         [ProducesResponseType(404)]
+        [ProducesResponseType(500)]
         public async Task<IActionResult> DeleteFinancialOperation(int operationId, CancellationToken token)
         {
             if (! await _operationService.FinancialOperationExist(operationId, token))
