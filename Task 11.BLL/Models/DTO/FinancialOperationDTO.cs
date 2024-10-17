@@ -15,6 +15,7 @@ namespace Task_11.BLL.Models.DTO
 
         [Required(ErrorMessage = "The Transactions Type Id is not filled")]
         public int TransactionsTypeId { get; set; }
+        public TransactionsTypeDTO? TransactionsType { get; set; }
 
         [StringLength(300, ErrorMessage = "The Description length must be from 0 to 300 characters")]
         public string Description { get; set; }

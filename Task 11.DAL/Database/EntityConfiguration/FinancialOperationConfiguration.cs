@@ -24,8 +24,9 @@ namespace Task_11.DAL.Database.EntityConfiguration
             builder.Property(e => e.TransactionsTypeId)
                 .IsRequired();
 
-            builder.HasOne(e => e.TransactionsType).WithMany(e => e.FinancialOperations)
-                .HasForeignKey(e => e.TransactionsTypeId);
+            builder.HasOne(e => e.TransactionsType)
+                    .WithMany(e => e.FinancialOperations)
+                    .HasForeignKey(e => e.TransactionsTypeId);
 
             builder.Property(e => e.Description)
                 .HasMaxLength(300);
